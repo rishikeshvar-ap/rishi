@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta data-keep="" charset="utf-8">
+<title>Rishikeshvar</title>
+<meta data-keep="" name="claude:search" content="A minimalist personal website for Rishikeshvar: a square portrait, social links and emails, a short bio, current work, writing with blog posts that open on pages of their own, and book recommendations. Its owner edits the text and photo on the page itself. One quiet column of serif text on white, or near-black in dark mode. Also a personal homepage or about page.">
+<meta data-keep="" name="viewport" content="width=device-width,initial-scale=1">
+<link data-keep="" rel="preconnect" href="https://fonts.googleapis.com">
+<link data-keep="" rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link data-keep="" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap">
+<style data-keep="">
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#131414);
+  --ink:light-dark(#1d1f1f,#e9e9e6);
+  --soft:light-dark(#636766,#a0a4a2);
+  --line:light-dark(#dfe1e0,#343737);
+  --todo:light-dark(#fff3b8,#453c12)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 Newsreader,"Iowan Old Style",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:clamp(40px,9vw,88px) 24px clamp(56px,10vw,112px)}
+h1{font-size:clamp(38px,8vw,50px);font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0 0 28px}
+h2{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0}
+h3{font-size:19px;font-weight:600;margin:0}
+p{margin:0 0 1.1em;text-wrap:pretty}
+p:last-child{margin-bottom:0}
+section{margin-top:60px}
+.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}
+.soft{color:var(--soft)}
+a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+
+/* Headshot */
+.photo{display:block;width:176px;aspect-ratio:1;object-fit:cover;background:var(--line);color:var(--soft)}
+
+#photo-crop{display:grid;gap:14px;max-width:280px}
+#photo-canvas{display:block;width:100%;aspect-ratio:1;background:var(--line);cursor:grab;touch-action:none}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--ink)}
+.photo~.links{margin-top:14px}
+
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Lists */
+ol,ul{margin:0;padding:0;list-style:none}
+.work>li+li{margin-top:26px}
+.work ul{margin-top:6px}
+.work ul li{padding-left:1.5em;position:relative}
+.work ul li::before{content:"↳";content:"↳" / "";position:absolute;left:0;color:var(--soft)}
+#writing h3{margin:22px 0 6px}
+.rows a{overflow-wrap:anywhere}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:5px 0}
+.books{list-style:decimal;padding-left:1.4em}
+.books li{padding:5px 0 5px .3em}
+.books li::marker{color:var(--soft)}
+
+/* Links below the photo */
+.links{margin-top:20px}
+.links p{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 8px}
+.links a,.links .todo{overflow-wrap:anywhere}
+
+/* Text pages */
+.prose h2,.prose h3{margin:1.6em 0 .5em}
+.prose>:first-child{margin-top:0}
+.prose ul{list-style:disc;padding-left:1.2em;margin:0 0 1.1em}
+.prose p{overflow-wrap:anywhere}
+#post h1{margin-bottom:10px;overflow-wrap:anywhere}
+.meta{margin-bottom:36px}
+.back{display:inline-block;padding:10px 0;margin-bottom:22px}
+
+/* Editing: only the site's owner ever sees these */
+[hidden]{display:none!important}
+.edit{font:inherit;font-size:17px;color:var(--soft);background:none;border:0;padding:0;min-height:44px;min-width:44px;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}
+.edit:hover{color:var(--ink)}
+form{display:grid;gap:18px;margin-top:6px}
+label{display:grid;gap:6px;color:var(--soft);font-size:17px}
+input,textarea{font:inherit;font-size:19px;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:4px;padding:10px 12px;width:100%}
+textarea{resize:vertical;line-height:1.55;field-sizing:content;min-height:9em}
+#f-text{min-height:55vh}
+.edit.row{margin-left:auto}
+#bio .head,#books .head{align-items:center}
+.hint{color:var(--soft);font-size:16px;margin:0}
+.buttons{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.save{font:inherit;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:8px 22px;min-height:44px;cursor:pointer}
+.save:disabled{opacity:.5;cursor:default}
+
+/* Yellow = still to be filled in. Remove with the last placeholder. */
+.todo{color:var(--ink);background:var(--todo);padding:.05em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+</style>
+</head>
+<body>
+<main id="site">
+<div id="home">
+  <header>
+    <h1>Rishikeshvar</h1>
+    <!-- The photo itself is stored with the content below; the grey figure shows until there is one. -->
+    <svg class="photo" id="photo-empty" viewBox="0 0 176 176" role="img" aria-label="Placeholder for headshot">
+      <g fill="currentColor" opacity=".35"><circle cx="88" cy="72" r="30"></circle><path d="M28 176c0-38 26-60 60-60s60 22 60 60z"></path></g>
+    </svg>
+    <img class="photo" id="photo" alt="Rishikeshvar" hidden="">
+    <input type="file" id="photo-file" accept="image/*" aria-label="Choose a photo" hidden="">
+    <button type="button" class="edit" id="photo-pick" hidden="">Upload your photo</button>
+    <div id="photo-crop" hidden="">
+      <canvas id="photo-canvas" width="640" height="640" tabindex="0" role="img" aria-label="Your photo. Drag it, or use the arrow keys, to choose what shows."></canvas>
+      <label for="photo-zoom">Zoom<input type="range" id="photo-zoom" min="1" max="4" step="0.01" value="1"></label>
+      <p class="hint">Drag the photo to choose what shows in the square.</p>
+      <div class="buttons"><button type="button" class="save" id="photo-save">Save</button><button type="button" class="edit" id="photo-cancel">Cancel</button></div>
+    </div>
+    <p class="hint" id="photo-status" role="status"></p>
+    <div class="links" id="links-view"></div>
+    <button type="button" class="edit" data-edit="links" hidden="">Edit links</button>
+    <div data-form="links"></div>
+  </header>
+
+  <section id="bio">
+    <div class="head">
+      <h2>Bio</h2>
+      <button type="button" class="edit" data-edit="bio" hidden="">Edit</button>
+    </div>
+    <div id="bio-view" class="prose"></div>
+    <div data-form="bio"></div>
+  </section>
+
+  <section id="working-on">
+    <div class="head"><h2>Working on</h2></div>
+    <ol class="work">
+      <li>
+        <h3><a href="https://neoves.in">Neoves</a> <span class="soft" style="font-weight:400">(co-founder)</span></h3>
+        <ul>
+          <li>RNA therapy for nerve regeneration <span class="soft">(wet lab)</span></li>
+          <li>Designing RNA sequences <span class="soft">(computational)</span></li>
+          <li>Organ-on-chip system for space</li>
+        </ul>
+      </li>
+      <li>
+        <h3><a href="https://pentropymedia.com">Pentropy</a> <span class="soft" style="font-weight:400">(co-founder)</span></h3>
+        <ul>
+          <li>Host of the Pentropy Podcast</li>
+          <li>Providing tech and marketing for early-stage startups</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="writing">
+    <div class="head"><h2>Writing</h2></div>
+    <div id="substack-view"></div>
+    <h3>Blog</h3>
+    <ul class="rows" id="posts-view"></ul>
+    <a class="soft" id="new-post" href="#new-post" hidden="">Write a new post</a>
+  </section>
+
+  <section id="books">
+    <div class="head">
+      <h2>Book recommendations</h2>
+      <span class="soft" id="books-note"></span>
+    </div>
+    <ol class="books" id="books-view"></ol>
+    <button type="button" class="edit" data-edit="books" hidden="">Edit books</button>
+    <div data-form="books"></div>
+  </section>
+</div>
+
+<!-- Every blog post opens here. The posts themselves are stored with the content below. -->
+<article id="post" hidden="">
+  <a class="back soft" href="#home">← Rishikeshvar</a>
+  <div id="post-view">
+    <h1 id="post-title"></h1>
+    <p class="meta soft" id="post-date"></p>
+    <div id="post-text" class="prose"></div>
+  </div>
+  <div class="buttons" id="post-tools" hidden="">
+    <button type="button" class="edit" data-edit="post">Edit</button>
+    <button type="button" class="edit" id="delete-post">Delete</button>
+    <span class="hint" id="delete-status" role="status"></span>
+  </div>
+  <div data-form="post"></div>
+</article>
+</main>
+<!-- Everything the owner can edit on the page is stored here. -->
+<script type="application/json" id="content">
+{
+  "instagram": "https://www.instagram.com/rishikeshvar.ap/",
+  "linkedin": "https://www.linkedin.com/in/aprishikeshvar/",
+  "email1": "rishi@neoves.in",
+  "email2": "rishi@pentropymedia.com",
+  "bioDefault": "I am a writer and an entrepreneur in that same order. I have a thing for well constructed sentences, especially those that convey more in less words. Currently investing my time, energy, attention ,care and optimism into building NeoVes and Pentropy.",
+  "bioLong": "",
+  "substack": "www.rishikeshvar.substack.com",
+  "booksNote": "Of many, these helped.",
+  "books": "1. The Courage To Be Disliked\n2. Almanack of Naval Ravikant \n3. Do Epic Shit \n4. When Breath Becomes Air \n5. The Kite Runner\n6. Super cool startups \n7. The book of clarity \n8. 500 tips for startup folks \n9. Body keeps the score \n10. Behave \n11. A century is not enough : my roller coaster ride to success \n12. Deep Work \n13. Atomic Habits\n14. The things you can see only when you slow down \n15. The Archer \n16.  Stephen King : A memoir of the craft \n17. On writing Well",
+  "posts": [],
+  "photo": ""
+}
+</script>
+<script id="code">
+{
+  const $ = id => document.getElementById(id);
+  const all = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+  // The page as written, taken before anything below changes it. Saving rebuilds from this.
+  const source = {
+    head: all('head > [data-keep], head > title').map(e => e.outerHTML).join('\n'),
+    main: $('site').outerHTML,
+    code: $('code').outerHTML,
+  };
+  const content = JSON.parse($('content').textContent);
+
+  const buildPage = data => {
+    const json = document.createElement('script');
+    json.type = 'application/json';
+    json.id = 'content';
+    json.textContent = '\n' + JSON.stringify(data, null, 2).replace(/</g, '\\u003c') + '\n';
+    return ['<!DOCTYPE html>', '<html lang="en">', '<he' + 'ad>', source.head, '</he' + 'ad>', '<bo' + 'dy>', source.main,
+      '<!-- Everything the owner can edit on the page is stored here. -->',
+      json.outerHTML, source.code, '</bo' + 'dy>', '</html>', ''].join('\n');
+  };
+
+  // ---- Text to HTML: paragraphs, # headings, - lists, **bold**, *italic*, [links](https://...)
+  const esc = t => t.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const emphasis = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(\S(?:.*?\S)?)\*/g, '<em>$1</em>');
+  const inline = t => t.split(/(\[[^\]]+\]\(https?:\/\/[^\s)]+\))/).map((part, i) => {
+    if (i % 2 === 0) return emphasis(part);
+    const [, label, url] = part.match(/^\[([^\]]+)\]\((.+)\)$/);
+    return `<a href="${esc(url)}">${emphasis(label)}</a>`;
+  }).join('');
+  const toHtml = text => {
+    const out = [];
+    let para = [], list = [];
+    const flush = () => {
+      if (para.length) out.push('<p>' + para.map(inline).join('<br>') + '</p>');
+      if (list.length) out.push('<ul>' + list.map(l => '<li>' + inline(l) + '</li>').join('') + '</ul>');
+      para = []; list = [];
+    };
+    for (const line of text.replace(/\r/g, '').split('\n')) {
+      const heading = line.match(/^#{1,3}\s+(.+)/), item = line.match(/^\s*[-•]\s+(.+)/);
+      if (heading) { flush(); out.push('<h2>' + inline(heading[1]) + '</h2>'); }
+      else if (item) { if (para.length) flush(); list.push(item[1]); }
+      else if (!line.trim()) flush();
+      else { if (list.length) flush(); para.push(line.trim()); }
+    }
+    flush();
+    return out.join('');
+  };
+
+  // ---- Links: a full address or just a username both work
+  const socials = [
+    ['instagram', 'Instagram', 'https://www.instagram.com/'],
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/'],
+    ['substack', 'Substack'],
+  ];
+  // Substack addresses have no working www. in front of the name
+  const substackAddress = value => {
+    const name = value.replace(/^https?:\/\//i, '').replace(/^www\.(?=[^/]+\.substack\.com)/i, '').replace(/^@/, '');
+    return 'https://' + (/[./]/.test(name) ? name : encodeURIComponent(name) + '.substack.com');
+  };
+  const address = (value, base) =>
+    !base ? substackAddress(value) :
+    /^https?:\/\//i.test(value) ? value
+    : value.includes('/') ? 'https://' + value
+    : base + encodeURIComponent(value.replace(/^@/, ''));
+
+  const niceDate = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const today = () => {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  };
+
+  let owner = false;
+  const render = () => {
+    const photo = content.photo || '';
+    $('photo').hidden = !photo;
+    $('photo-empty').toggleAttribute('hidden', !!photo);
+    if (photo) $('photo').src = photo;
+    $('photo-pick').textContent = photo ? 'Change photo' : 'Upload your photo';
+    const link = (value, label, href) => value ? `<a href="${esc(href)}">${esc(label)}</a>`
+      : owner ? `<span class="todo">${label}</span>` : '';
+    $('links-view').innerHTML =
+      '<p>' + socials.map(([key, label, base]) => link(content[key], label, address(content[key], base))).join('') + '</p>' +
+      '<p>' + [['email1', 'first email'], ['email2', 'second email']].map(([key, label]) =>
+        link(content[key], content[key] || label, 'mailto:' + content[key])).join('') + '</p>';
+    $('bio-view').innerHTML = toHtml(content.bioDefault);
+
+    $('substack-view').innerHTML = link(content.substack, 'Substack', substackAddress(content.substack));
+    $('posts-view').innerHTML = content.posts.map(p =>
+      `<li><a href="#post-${esc(p.id)}">${esc(p.title)}</a><span class="soft">${niceDate(p.date)}</span></li>`).join('') ||
+      '<li class="soft">No posts yet.</li>';
+    $('books-note').textContent = content.booksNote;
+    $('books-view').innerHTML = content.books.split('\n').map(b => b.trim().replace(/^(\d+[.)]|[-•])\s+/, '')).filter(Boolean)
+      .map(b => `<li>${inline(b)}</li>`).join('') || (owner ? '<li><span class="todo">Title, author</span></li>' : '');
+  };
+
+  // ---- Pages: home, #post-<id> for a post, and #new-post for the owner to write one
+  let post = null; // the post on screen; null on the home page and for a new post
+  const route = () => {
+    const hash = location.hash, writing = hash === '#new-post' && owner;
+    post = content.posts.find(p => '#post-' + p.id === hash) || null;
+    const home = !post && !writing;
+    if (!$('post').hidden) closeForm('post');
+    const moved = $('home').hidden === home;
+    $('home').hidden = !home;
+    $('post').hidden = home;
+    if (post) {
+      $('post-title').textContent = post.title;
+      $('post-date').textContent = niceDate(post.date);
+      $('post-text').innerHTML = toHtml(post.text);
+    }
+    armDelete(false);
+    if (writing) openForm('post');
+    if (moved || !home) scrollTo(0, 0);
+  };
+
+  // ---- Editing
+  const store = (kind, key, value) => { // unsaved text survives a reload, in this browser only
+    try {
+      const box = kind === 'draft' ? localStorage : sessionStorage;
+      if (value === undefined) return JSON.parse(box.getItem(key));
+      value === null ? box.removeItem(key) : box.setItem(key, JSON.stringify(value));
+    } catch { return null; }
+  };
+  const formatting = 'Leave an empty line between paragraphs. For a link, write [the words](https://the-address). For **bold**, use two stars on each side.';
+  // Each form lists its fields as [key, label, 'long' for a big box]
+  const forms = {
+    links: { hint: 'A username or a full address both work. Leave one empty to hide it from visitors.', fields: [
+      ['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['substack', 'Substack'], ['email1', 'First email'], ['email2', 'Second email']] },
+    bio: { hint: formatting, fields: [['bioDefault', 'Bio', 'long']] },
+    books: { hint: 'One book per line, such as: Title, author. The numbers are added for you.', fields: [
+      ['books', 'Books', 'long'], ['booksNote', 'Note beside the heading']] },
+    post: { hint: formatting + ' Start a line with # for a heading, or - for a list.', fields: [['title', 'Title'], ['text', 'Post', 'long']],
+      values: () => post || { title: '', text: '' },
+      // Returns the content to save and the address to land on afterwards
+      apply: typed => {
+        if (post) return [{ ...content, posts: content.posts.map(p => p.id === post.id ? { ...p, ...typed } : p) }, '#post-' + post.id];
+        const base = typed.title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'untitled';
+        let id = base;
+        for (let n = 2; content.posts.some(p => p.id === id); n++) id = base + '-' + n;
+        return [{ ...content, posts: [{ id, date: today(), ...typed }, ...content.posts] }, '#post-' + id];
+      } },
+  };
+  const valuesOf = name => forms[name].values?.() || content;
+  const draftKey = name => 'draft-' + name + (name === 'post' ? '-' + (post ? post.id : '(new)') : '');
+  const problems = {
+    conflict: 'A newer version of the page was saved somewhere else. Your text is kept: reload the page, press Edit and save again.',
+    rate_limited: 'Too many saves in a short time. Wait a minute and try again.',
+    not_writer: 'This account can’t save changes to the site.',
+    not_granted: 'Saving isn’t available in this view. Open the page on claude.ai and try again.',
+  };
+
+  let artifact = null;
+  // Saves the page. It then reloads itself, here and wherever else it is open.
+  const save = async (next, landOn) => {
+    store('visit', 'land-on', landOn ?? location.hash);
+    try {
+      await artifact.publish(buildPage(next));
+    } catch (error) {
+      store('visit', 'land-on', null);
+      throw problems[error?.code] || 'That didn’t save. Your text is still here, so please try again.';
+    }
+    Object.assign(content, next); // covers the moment before the reload
+  };
+
+  const showView = (name, shown) => {
+    $(name + '-view').hidden = !shown;
+    document.querySelector(`[data-edit=${name}]`).hidden = !shown || !owner;
+    if (name === 'post') $('post-tools').hidden = !shown || !owner;
+  };
+  const closeForm = name => {
+    document.querySelector(`[data-form=${name}]`).replaceChildren();
+    showView(name, true);
+  };
+  const openForm = name => {
+    const spec = forms[name], key = draftKey(name), saved = valuesOf(name);
+    let draft = store('draft', key);
+    if (draft && spec.fields.every(([field]) => draft[field] === saved[field])) draft = null;
+    const form = document.createElement('form');
+    form.innerHTML = spec.fields.map(([field, label, long]) => `<label for="f-${field}">${label}` +
+      (long ? `<textarea id="f-${field}"></textarea>`
+        : `<input id="f-${field}" type="text" autocomplete="off"${name === 'post' ? '' : ' autocapitalize="off" spellcheck="false"'}>`) + '</label>').join('') +
+      `<p class="hint">${spec.hint}</p><div class="buttons"><button class="save" id="save-${name}">Save</button>` +
+      `<button type="button" class="edit" id="cancel-${name}">Cancel</button></div><p class="hint" role="status"></p>`;
+    const status = form.querySelector('[role=status]'), button = form.querySelector('.save');
+    document.querySelector(`[data-form=${name}]`).replaceChildren(form);
+    spec.fields.forEach(([field]) => { $('f-' + field).value = draft?.[field] ?? saved[field]; });
+    if (draft) status.textContent = 'Your unsaved changes are back. Press Cancel to drop them.';
+    const typed = () => Object.fromEntries(spec.fields.map(([field]) => [field, $('f-' + field).value.trim()]));
+    const done = () => {
+      store('draft', key, null);
+      closeForm(name);
+      if (location.hash === '#new-post') location.hash = 'home';
+    };
+
+    form.addEventListener('input', () => store('draft', key, typed()));
+    form.querySelector(`#cancel-${name}`).addEventListener('click', done);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const values = typed();
+      if (name === 'post' && !values.title) { status.textContent = 'Give the post a title first.'; $('f-title').focus(); return; }
+      if (spec.fields.every(([field]) => values[field] === saved[field])) return done();
+      store('draft', key, values);
+      button.disabled = true;
+      status.textContent = 'Saving…';
+      try {
+        const [next, landOn] = spec.apply ? spec.apply(values) : [{ ...content, ...values }];
+        await save(next, landOn);
+        store('draft', key, null);
+        render();
+        closeForm(name);
+        if (landOn) { location.hash = landOn; route(); }
+      } catch (problem) {
+        button.disabled = false;
+        status.textContent = problem;
+      }
+    });
+    showView(name, false);
+    $('f-' + spec.fields[0][0]).focus();
+  };
+
+  // ---- Photo: pick a file, frame it in the square, save a small copy inside the page
+  const canvas = $('photo-canvas'), pen = canvas.getContext('2d');
+  let picture = null, centre = [0, 0];
+  const limit = (n, low, high) => Math.min(Math.max(n, low), high);
+  const side = () => Math.min(picture.naturalWidth, picture.naturalHeight) / $('photo-zoom').value;
+  const drawPhoto = () => {
+    const s = side();
+    centre = [limit(centre[0], s / 2, picture.naturalWidth - s / 2), limit(centre[1], s / 2, picture.naturalHeight - s / 2)];
+    pen.fillStyle = '#fff'; // behind see-through pictures
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(picture, centre[0] - s / 2, centre[1] - s / 2, s, s, 0, 0, canvas.width, canvas.height);
+  };
+  const movePhoto = (x, y) => { // in screen pixels
+    const scale = side() / canvas.clientWidth;
+    centre = [centre[0] - x * scale, centre[1] - y * scale];
+    drawPhoto();
+  };
+  const showCrop = open => {
+    $('photo-crop').hidden = !open;
+    $('photo-pick').hidden = open || !owner;
+    $('photo').hidden = open || !content.photo;
+    $('photo-empty').toggleAttribute('hidden', open || !!content.photo);
+    $('photo-status').textContent = '';
+    $('photo-save').disabled = false;
+  };
+  $('photo-pick').addEventListener('click', () => $('photo-file').click());
+  $('photo-file').addEventListener('change', async () => {
+    const file = $('photo-file').files[0];
+    $('photo-file').value = '';
+    if (!file) return;
+    const url = URL.createObjectURL(file), image = new Image();
+    image.src = url;
+    try { await image.decode(); }
+    catch { $('photo-status').textContent = 'This file can’t be opened as a photo here. Please try a JPG or PNG.'; return; }
+    finally { URL.revokeObjectURL(url); }
+    picture = image;
+    $('photo-zoom').value = 1;
+    centre = [picture.naturalWidth / 2, picture.naturalHeight * .4]; // faces usually sit above the middle
+    showCrop(true);
+    drawPhoto();
+  });
+  $('photo-zoom').addEventListener('input', drawPhoto);
+  canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
+  canvas.addEventListener('pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) movePhoto(e.movementX, e.movementY); });
+  canvas.addEventListener('keydown', e => {
+    const step = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key];
+    if (step) { e.preventDefault(); movePhoto(...step); }
+  });
+  $('photo-cancel').addEventListener('click', () => showCrop(false));
+  $('photo-save').addEventListener('click', async () => {
+    $('photo-save').disabled = true;
+    $('photo-status').textContent = 'Saving…';
+    try {
+      await save({ ...content, photo: canvas.toDataURL('image/jpeg', .86) });
+      render();
+      showCrop(false);
+    } catch (problem) {
+      $('photo-save').disabled = false;
+      $('photo-status').textContent = problem === problems.conflict
+        ? 'The page was changed somewhere else. Reload it and choose your photo again.'
+        : typeof problem === 'string' ? problem.replace('Your text is still here, so please', 'Please') : 'That didn’t save. Please try again.';
+    }
+  });
+
+  // Deleting takes two presses
+  let armed = false;
+  const armDelete = on => {
+    armed = on;
+    $('delete-post').textContent = on ? 'Yes, delete this post' : 'Delete';
+    $('delete-status').textContent = '';
+  };
+  $('delete-post').addEventListener('click', async () => {
+    if (!armed) return armDelete(true);
+    $('delete-status').textContent = 'Deleting…';
+    try {
+      await save({ ...content, posts: content.posts.filter(p => p.id !== post.id) }, '#home');
+      render();
+      location.hash = 'home';
+    } catch (problem) { armDelete(false); $('delete-status').textContent = problem; }
+  });
+  all('[data-edit]').forEach(b => b.addEventListener('click', () => openForm(b.dataset.edit)));
+
+  // ---- Start
+  render();
+  // A new post that did get saved leaves no draft behind
+  const unsaved = store('draft', 'draft-post-(new)');
+  if (unsaved && content.posts.some(p => p.title === unsaved.title && p.text === unsaved.text)) store('draft', 'draft-post-(new)', null);
+  const landOn = store('visit', 'land-on');
+  store('visit', 'land-on', null);
+  if (landOn && landOn !== location.hash) location.hash = landOn;
+  route();
+  addEventListener('hashchange', route);
+  (async () => {
+    const [saver, user] = await Promise.all([window.claude?.use('artifact'), window.claude?.use('user')]);
+    if (!saver || !(await user?.canEdit())) return;
+    artifact = saver;
+    owner = true;
+    render();
+    $('new-post').hidden = false;
+    showCrop(false);
+    Object.keys(forms).forEach(name => showView(name, true));
+    route();
+  })().catch(() => {});
+}
+</script>
+</body>
+</html>
